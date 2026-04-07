@@ -34,6 +34,7 @@ Perform a comprehensive health check of the wiki. Read through the wiki pages sy
 
 ### Frontmatter hygiene
 - **Filename-title mismatches** — the filename (without `.md`) must exactly match the `title` frontmatter field. If a file is `scaling-laws.md` but the title is "Scaling Laws", the wikilinks are broken. **This is the highest-priority fix.**
+- **Language consistency** — pages sourced from Chinese documents must be entirely in Simplified Chinese (body, title, headings). Flag any pages that mix Traditional and Simplified Chinese, or that have Chinese content with an English title (or vice versa). Tags and frontmatter enum values should always be in English.
 - **Missing required fields** — pages lacking any of: `title`, `type`, `tags`, `created`, `updated`, `sources`, `confidence`, `status`.
 - **Inconsistent enum values** — typos in `type`, `confidence`, or `status` fields (e.g., `hight` instead of `high`).
 - **Stale `updated` dates** — pages whose content has been modified but whose `updated` date wasn't bumped.

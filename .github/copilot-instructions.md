@@ -110,6 +110,25 @@ Rules:
 - **Page titles must be unique across the entire wiki.** Since Obsidian resolves wikilinks by shortest path, two files named `Overview.md` in different folders would create ambiguity. Use specific titles: `ORE Overview.md` not `Overview.md`.
 - **The `aliases` field is for alternative names**, not for fixing filename mismatches. Use it for abbreviations and synonyms (e.g., `aliases: ["GAN", "GANs"]` on a page titled "Generative Adversarial Network").
 
+### Language conventions
+
+Wiki pages inherit the language of their source material, with one normalization rule for Chinese:
+
+| Source language | Wiki page language | Page title language |
+|----------------|-------------------|-------------------|
+| English | English | English |
+| Simplified Chinese (简体中文) | Simplified Chinese | Simplified Chinese |
+| Traditional Chinese (繁體中文) | **Simplified Chinese** (convert) | Simplified Chinese |
+| Mixed (e.g., English paper with Chinese annotations) | Follow the dominant language of the source | Match page body language |
+
+Rules:
+- **English sources produce English wiki pages.** Section headings, body text, frontmatter `title` — all in English.
+- **Chinese sources produce Simplified Chinese wiki pages.** All content — title, section headings, body text — in Simplified Chinese (简体中文).
+- **Traditional Chinese must be converted to Simplified Chinese.** If a raw source is in 繁體中文, the wiki page must be written entirely in 简体中文. Convert all text during ingest — do not preserve Traditional Chinese in the wiki layer.
+- **Wikilinks and aliases handle cross-language references.** If a Chinese page references an English concept (or vice versa), use an aliased wikilink: `[[Transformer Architecture|Transformer 架构]]`. Add the cross-language name as an `alias` in the target page's frontmatter so both languages resolve.
+- **Tags are always in English**, regardless of page language. Tags are structural metadata, not content — keeping them in English ensures consistent Dataview queries across languages.
+- **Frontmatter fields other than `title` and `aliases` are always in English.** Field names (`type`, `status`, `confidence`, etc.) and their enum values (`high`, `stub`, `entity`, etc.) stay in English.
+
 ### Body conventions
 
 - **Use Obsidian wikilinks** (`[[Page Name]]`) for all cross-references, not markdown links.

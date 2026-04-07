@@ -64,6 +64,7 @@ The user will specify a folder path inside `raw/`. Your job is to batch-process 
 ## Important
 
 - **Filenames must match titles exactly.** `Scaling Laws.md` not `scaling-laws.md`. This is how Obsidian resolves `[[wikilinks]]`.
+- **Language follows the source.** English sources → English pages. Chinese sources → Simplified Chinese pages (convert Traditional → Simplified). Tags and frontmatter enums stay English regardless.
 - When updating existing pages, *integrate* — don't append. The page should read as a coherent whole.
 - Cross-folder connections are valuable. If a concept from this folder already has a wiki page from a different folder, update that page and add the new source to its `sources` frontmatter.
 - If any file is a format you can't read directly (e.g., PDF), flag it and ask the user for guidance.
