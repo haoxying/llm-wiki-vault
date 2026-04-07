@@ -68,6 +68,8 @@ Open Obsidian Settings → Community plugins → Browse, and install:
 
 Also configure these Obsidian settings:
 
+- **Files and links → New link format:** Set to **"Shortest path when possible"**. This lets wikilinks like `[[Scaling Laws]]` resolve without typing the full `wiki/concepts/Scaling Laws` path.
+- **Files and links → Use [[Wikilinks]]:** Make sure this is **ON** (it's the default). The wiki uses wikilink syntax, not markdown links.
 - **Files and links → Attachment folder path:** Set to `raw/assets/` so downloaded images land in the right place.
 - **Hotkeys → "Download attachments for current file":** Bind to a hotkey (e.g., `Ctrl+Shift+D`). After clipping an article, hit this to download all images locally.
 
@@ -305,6 +307,31 @@ The schema (`.github/copilot-instructions.md`) is a living document. After your 
 - **Processing modes** — Maybe you want a Mode D that does something specific to your workflow.
 
 To review: ask Copilot "Let's review the schema based on how the wiki has been going. What should we change?"
+
+---
+
+## Troubleshooting
+
+### Wikilinks show up as unresolved (greyed out or "no file found")
+
+The most common cause: **the filename doesn't match the wikilink text.** The schema enforces that filenames use the human-readable title with spaces, not slugified names. So:
+
+| If the link says | The file must be named | NOT |
+|------------------|----------------------|-----|
+| `[[Scaling Laws]]` | `Scaling Laws.md` | `scaling-laws.md` |
+| `[[DDIA Ch01 Summary]]` | `DDIA Ch01 Summary.md` | `ddia-ch01-summary.md` |
+
+If Copilot created a slugified filename, rename it in VS Code (or Obsidian — it will update backlinks automatically if you use Obsidian's rename). Then run `/lint` to catch any remaining mismatches.
+
+Also check: **Obsidian → Settings → Files and links → New link format** should be set to "Shortest path when possible" so links resolve across folders.
+
+### Copilot doesn't know about the wiki schema
+
+Make sure `.github/copilot-instructions.md` exists in the vault root. Copilot reads it automatically when the folder is open as a VS Code workspace. If you opened a subfolder instead of the root, Copilot won't see it.
+
+### Slash commands not showing up
+
+The prompt files need to be in `.github/prompts/` with the `.prompt.md` extension. Check that VS Code has the workspace open at the vault root. You may need to reload the window after adding new prompt files.
 
 ---
 

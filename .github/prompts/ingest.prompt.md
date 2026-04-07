@@ -21,7 +21,7 @@ The user will specify a file path inside `raw/`. Your job is to ingest it into t
 
 4. **Read the wiki index** at `wiki/index.md` to understand what already exists in the wiki.
 
-5. **Create a source summary page** at `wiki/sources/{slug}.md` using the structure defined in the schema:
+5. **Create a source summary page** at `wiki/sources/{Source Title}.md` — where `{Source Title}` is the human-readable title (with spaces, not slugified). **The filename must exactly match the `title` frontmatter field.** This is critical for wikilink resolution in Obsidian. Follow this structure:
    - Opening paragraph (what, who, when, why it matters)
    - `## Key Takeaways` — 5-10 bullet points
    - `## Detailed Notes` — section-by-section breakdown
@@ -51,6 +51,7 @@ The user will specify a file path inside `raw/`. Your job is to ingest it into t
 
 ## Important
 
+- **Filenames must match titles exactly.** If the title is "Transformer Architecture", the file is `Transformer Architecture.md`, not `transformer-architecture.md`. This is the #1 cause of broken wikilinks.
 - When a new source contradicts an existing wiki page, do NOT silently overwrite. Add a `> [!warning] Contradiction` callout and set `confidence: contested`.
 - Use `[[wikilinks]]` for all cross-references, not markdown links.
 - Preserve exact wording in quotes for technical definitions or primary source text.

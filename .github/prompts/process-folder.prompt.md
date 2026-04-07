@@ -35,7 +35,7 @@ The user will specify a folder path inside `raw/`. Your job is to batch-process 
 
    ### Mode A and Mode B
    - Read the file.
-   - Create a source summary page at `wiki/sources/{slug}.md`.
+   - Create a source summary page at `wiki/sources/{Source Title}.md` — filename must match the `title` frontmatter field exactly (spaces, not slugified). This is critical for Obsidian wikilink resolution.
    - Create or update entity and concept pages.
    - For Mode B: cross-reference each new file's content against wiki pages generated from already-processed files in the same folder. Weave new knowledge into existing pages.
    - Update the file's row in `wiki/manifest.md`.
@@ -63,6 +63,7 @@ The user will specify a folder path inside `raw/`. Your job is to batch-process 
 
 ## Important
 
+- **Filenames must match titles exactly.** `Scaling Laws.md` not `scaling-laws.md`. This is how Obsidian resolves `[[wikilinks]]`.
 - When updating existing pages, *integrate* — don't append. The page should read as a coherent whole.
 - Cross-folder connections are valuable. If a concept from this folder already has a wiki page from a different folder, update that page and add the new source to its `sources` frontmatter.
 - If any file is a format you can't read directly (e.g., PDF), flag it and ask the user for guidance.

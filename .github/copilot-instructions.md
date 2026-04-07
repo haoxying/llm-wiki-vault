@@ -93,6 +93,23 @@ status: stub | draft | mature
 | `confidence` | Yes | Epistemic status. `contested` means sources disagree |
 | `status` | Yes | `stub` = placeholder, `draft` = partial, `mature` = comprehensive |
 
+### File naming convention
+
+**CRITICAL: The filename must exactly match the `title` frontmatter field, with `.md` appended.** This ensures wikilinks resolve correctly in Obsidian.
+
+| Title in frontmatter | Filename | Wikilink |
+|-----------------------|----------|----------|
+| `"Transformer Architecture"` | `Transformer Architecture.md` | `[[Transformer Architecture]]` |
+| `"Scaling Laws"` | `Scaling Laws.md` | `[[Scaling Laws]]` |
+| `"DDIA Ch01 Summary"` | `DDIA Ch01 Summary.md` | `[[DDIA Ch01 Summary]]` |
+
+Rules:
+- **Use the human-readable title as the filename.** Spaces are fine — Obsidian handles them natively.
+- **Do NOT slugify.** Never create `transformer-architecture.md` when the title is "Transformer Architecture". This is the #1 cause of broken wikilinks.
+- **Avoid special characters** that are illegal in filenames: `/ \ : * ? " < > |`. Colons are common in titles — replace them with ` —` or remove them.
+- **Page titles must be unique across the entire wiki.** Since Obsidian resolves wikilinks by shortest path, two files named `Overview.md` in different folders would create ambiguity. Use specific titles: `ORE Overview.md` not `Overview.md`.
+- **The `aliases` field is for alternative names**, not for fixing filename mismatches. Use it for abbreviations and synonyms (e.g., `aliases: ["GAN", "GANs"]` on a page titled "Generative Adversarial Network").
+
 ### Body conventions
 
 - **Use Obsidian wikilinks** (`[[Page Name]]`) for all cross-references, not markdown links.
@@ -129,7 +146,7 @@ status: stub | draft | mature
 
 1. **Read** the raw source completely. If it is a PDF, ask the user if they have a markdown conversion or offer to work from the text content.
 2. **Discuss** key takeaways with the user before writing anything. Ask: "Here are the main points I see — what should I emphasize? Anything I'm missing?"
-3. **Create** a source summary page at `wiki/sources/{slug}.md` following the source template.
+3. **Create** a source summary page at `wiki/sources/{Title}.md` — where `{Title}` is the human-readable source title (with spaces, not slugified). The filename must match the `title` frontmatter field exactly. Follow the source template structure.
 4. **Create or update** entity pages in `wiki/entities/` for any people, institutions, models, or systems mentioned. If the page exists, add new information and update `updated` and `sources` fields. If it doesn't exist, create a stub.
 5. **Create or update** concept pages in `wiki/concepts/` for key ideas, methodologies, or principles.
 6. **Update** `wiki/manifest.md` — mark this file as `processed` (see §4).
@@ -205,7 +222,7 @@ A lighter-weight operation. Don't create full source summaries for the new files
 1. **Read** `wiki/index.md` to identify relevant pages.
 2. **Read** the relevant wiki pages (not the raw sources — the wiki is the compiled knowledge layer).
 3. **Synthesize** an answer with wikilinks as citations.
-4. **Offer to file** the answer: "This analysis might be worth keeping. Want me to save it as `wiki/analyses/{slug}.md`?"
+4. **Offer to file** the answer: "This analysis might be worth keeping. Want me to save it as `wiki/analyses/{Descriptive Title}.md`?"
 5. If the user agrees, create the analysis page, update `wiki/index.md`, and append to `wiki/log.md`.
 
 **If the wiki doesn't have enough information:** Say so explicitly. Suggest which raw sources to look for, or offer to do a web search. Never hallucinate information that isn't in the wiki or raw sources.
