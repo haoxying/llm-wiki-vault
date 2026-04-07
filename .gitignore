@@ -1,0 +1,14 @@
+# Obsidian
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+.trash/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Note: We intentionally track .obsidian/app.json, .obsidian/appearance.json,
+# and plugin configs so vault settings are version-controlled and portable.
+# If you prefer to exclude ALL Obsidian config, uncomment the line below:
+# .obsidian/
